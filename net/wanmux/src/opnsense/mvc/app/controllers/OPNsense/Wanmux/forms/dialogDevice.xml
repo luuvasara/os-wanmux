@@ -1,0 +1,35 @@
+<form>
+    <field>
+        <id>device.enabled</id>
+        <label>Enabled</label>
+        <type>checkbox</type>
+        <help>A disabled entry is removed from the system on Apply, e.g. to free one of the ISP's lease slots for another device, while its settings are kept here.</help>
+        <grid_view>
+            <width>6em</width>
+            <type>boolean</type>
+            <formatter>rowtoggle</formatter>
+        </grid_view>
+    </field>
+    <field>
+        <id>device.deviceId</id>
+        <label>Number</label>
+        <type>text</type>
+        <help>Gives the device name: 0 becomes wmx0, 1 becomes wmx1. Interfaces: Assignments stores this name, so changing it later detaches the WAN assigned to it. Example: 0 for the first public address.</help>
+        <grid_view>
+            <width>8em</width>
+            <formatter>wmxName</formatter>
+        </grid_view>
+    </field>
+    <field>
+        <id>device.mac</id>
+        <label>MAC address</label>
+        <type>text</type>
+        <help>The address the ISP sees for this WAN; it hands out one lease per MAC. To keep a public IP you already have, enter the MAC the ISP knows today (the one shown for your current WAN under Interfaces: Overview), e.g. 00:00:5e:00:53:01. A new entry gets a random locally administered address (second-lowest bit of the first byte set, e.g. 02:57:4d:00:00:01), which cannot clash with any vendor's hardware address. The MAC is set here, not with the interface's "MAC address" override, which OPNsense ignores for these devices.</help>
+    </field>
+    <field>
+        <id>device.description</id>
+        <label>Description</label>
+        <type>text</type>
+        <help>Your own note, shown in Interfaces: Assignments next to the device, e.g. "public IP for game servers".</help>
+    </field>
+</form>

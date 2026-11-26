@@ -1,0 +1,7 @@
+<menu>
+    <Interfaces>
+        <Devices>
+            <WanMux VisibleName="WAN multiplexer" url="/ui/wanmux/"/>
+        </Devices>
+    </Interfaces>
+</menu>

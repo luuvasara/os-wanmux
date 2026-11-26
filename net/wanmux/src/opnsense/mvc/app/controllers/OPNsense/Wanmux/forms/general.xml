@@ -1,0 +1,14 @@
+<form>
+    <field>
+        <id>wanmux.general.enabled</id>
+        <label>Enable</label>
+        <type>checkbox</type>
+        <help>Builds the virtual interfaces below on the chosen port. Why: a bridge-mode ISP gives one public IPv4 lease per MAC address it sees, so each extra MAC is one extra public address. Unticking removes the virtual interfaces, and every WAN assigned to one of them goes down.</help>
+    </field>
+    <field>
+        <id>wanmux.general.parent</id>
+        <label>ISP port</label>
+        <type>dropdown</type>
+        <help>The physical port the ISP cable (or modem in bridge mode) is plugged into, e.g. em0. It must not be assigned as an interface itself: all traffic on it is handed to the virtual interfaces, so its own address would never receive anything, and a DHCP client on it would use up one of the ISP's leases. The port is put in promiscuous mode so frames for every virtual MAC get through.</help>
+    </field>
+</form>

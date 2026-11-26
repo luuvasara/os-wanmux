@@ -1,0 +1,49 @@
+<model>
+    <mount>//OPNsense/wanmux</mount>
+    <!-- model schema version (migrations), not the package version -->
+    <version>1.0.0</version>
+    <description>WAN multiplexer: virtual WAN interfaces with their own MACs on one port</description>
+    <items>
+        <general>
+            <enabled type="BooleanField">
+                <Default>0</Default>
+                <Required>Y</Required>
+            </enabled>
+            <parent type="JsonKeyValueStoreField">
+                <ConfigdPopulateAct>wanmux parents</ConfigdPopulateAct>
+                <ConfigdPopulateTTL>20</ConfigdPopulateTTL>
+                <ValidationMessage>Choose an Ethernet port from the list.</ValidationMessage>
+            </parent>
+        </general>
+        <devices>
+            <device type="ArrayField">
+                <enabled type="BooleanField">
+                    <Default>1</Default>
+                    <Required>Y</Required>
+                </enabled>
+                <deviceId type="IntegerField">
+                    <Required>Y</Required>
+                    <MinimumValue>0</MinimumValue>
+                    <MaximumValue>31</MaximumValue>
+                    <ValidationMessage>Use a number from 0 to 31; it becomes the device name wmx0 ... wmx31.</ValidationMessage>
+                    <Constraints>
+                        <check001>
+                            <ValidationMessage>Another virtual interface already uses this number.</ValidationMessage>
+                            <type>UniqueConstraint</type>
+                        </check001>
+                    </Constraints>
+                </deviceId>
+                <mac type="MacAddressField">
+                    <Required>Y</Required>
+                    <Constraints>
+                        <check001>
+                            <ValidationMessage>Another virtual interface already uses this MAC address.</ValidationMessage>
+                            <type>UniqueConstraint</type>
+                        </check001>
+                    </Constraints>
+                </mac>
+                <description type="DescriptionField"/>
+            </device>
+        </devices>
+    </items>
+</model>

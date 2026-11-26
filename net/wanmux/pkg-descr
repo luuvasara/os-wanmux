@@ -1,0 +1,8 @@
+WAN multiplexer: puts several virtual Ethernet interfaces (wmx0, wmx1, ...)
+on one physical port, each with its own MAC address, so a bridge-mode ISP
+that hands out one public IPv4 lease per MAC can be connected straight to
+the firewall instead of through a switch or a second router.
+
+Each virtual interface shows up under Interfaces: Assignments and is set up
+like any other WAN (DHCP, gateway, rules, NAT). Built on FreeBSD netgraph
+and epair(4): ng_ether (parent port) -> ng_bridge -> one epair per WAN.

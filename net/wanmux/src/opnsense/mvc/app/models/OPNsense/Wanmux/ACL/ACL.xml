@@ -1,0 +1,9 @@
+<acl>
+    <page-interfaces-wanmux>
+        <name>Interfaces: WAN multiplexer</name>
+        <patterns>
+            <pattern>ui/wanmux/*</pattern>
+            <pattern>api/wanmux/*</pattern>
+        </patterns>
+    </page-interfaces-wanmux>
+</acl>
